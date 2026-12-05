@@ -45,7 +45,7 @@ int main()
 {
     char expressao[MAX];
 
-    while (scanf("%s", expressao) != EOF) {
+    while (scanf("%s", expressao) == 1) {
         Pilha pilha;
         inicializar(&pilha);
         int correto = 1;

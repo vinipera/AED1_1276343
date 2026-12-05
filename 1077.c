@@ -52,18 +52,18 @@ int main()
             
             char caractere = expressao[i];
             
-            // Regra 1: se for número/letra imprime direto
+            // regra 1: se for número/letra imprime direto
             if(isalnum(caractere)){
                 printf("%c", caractere);
             }
             
-            // Regra 2: Se for ( empilha no topo de uma pilha
+            // regra 2: Se for ( empilha no topo de uma pilha
             else if(caractere == '('){
                 topo++;
                 pilha[topo] = caractere;
             }
             
-            // Regra 3: Se for ) desempilha tudo e acha (
+            // regra 3: Se for ) desempilha tudo e acha (
             else if(caractere == ')'){
                 
                 // imprime tudo que estava guardado
@@ -78,7 +78,7 @@ int main()
                 }
             }
             
-            // Regra 4: Se for + - * /
+            // regra 4: Se for + - * /
             else{
                 // se a prioridade do topo da pilha for tao ou mais forte que ele, ele sai da pilha e é impresso
                 while(topo >= 0 && prioridade(pilha[topo]) >= prioridade(caractere)){

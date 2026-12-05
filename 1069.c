@@ -12,48 +12,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// le uma linha da entrada usando ponteiros ate achar '\n' ou o fim da entrada
-void ler_linha(char *texto, int tamanho_max) {
-    char *atual = texto;
-    char *ultimo = texto + tamanho_max - 1;
-    int letra = 0;
-
-    // ignora possiveis '\n' ou '\r' que sobraram da leitura anterior
-    letra = getchar();
-    while (letra == '\n' || letra == '\r') {
-        letra = getchar();
-    }
-
-    // guarda cada caractere na memoria apontada por atual
-    while (letra != EOF && letra != '\n' && atual < ultimo) {
-        if (letra != '\r') {
-            *atual = (char)letra;
-            atual = atual + 1;
-        }
-        letra = getchar();
-    }
-
-    *atual = '\0';
-}
-
-// conta quantos diamantes "<>" existem percorrendo a string com ponteiro
+// conta os pares de diamantes formados ao percorrer a string da esquerda para a direita.
 int contar_diamantes(char *texto) {
     char *atual = texto;
+    // guarda quantos sinais '<' ainda podem ser combinados com um '>' posterior.
     int abertos = 0;
     int diamantes = 0;
 
+    // os pontos representam areia e sao ignorados pela contagem.
     while (*atual != '\0') {
         if (*atual == '<') {
-            // guarda que abriu um lado do diamante
             abertos = abertos + 1;
         } else if (*atual == '>') {
-            // se ja havia algum '<' aberto, fecha um diamante
+            // so forma um par se houver um '<' anterior ainda sem combinacao.
             if (abertos > 0) {
                 abertos = abertos - 1;
                 diamantes = diamantes + 1;
             }
         }
-        // se for '.', nao faz nada e avanca para o proximo caractere
         atual = atual + 1;
     }
 
@@ -61,6 +37,7 @@ int contar_diamantes(char *texto) {
 }
 
 int main(void) {
+    // le a quantidade de casos de teste e define o tamanho
     int n = 0;
     int caso = 0;
     int tamanho_max = 1005;
@@ -70,20 +47,23 @@ int main(void) {
         return 0;
     }
 
-    // aloca espaco na memoria para guardar a linha usando ponteiro
+    // reserva memoria suficiente para uma string de ate 1000 caracteres e o terminador.
     texto = (char *)malloc((size_t)tamanho_max * sizeof(char));
     if (texto == NULL) {
         return 1;
     }
 
+    // le cada string, calcula os pares e exibe o resultado.
     while (caso < n) {
         int total = 0;
-        ler_linha(texto, tamanho_max);
-        total = contar_diamantes(texto);
-        printf("%d\n", total);
+        if (scanf("%1004s", texto) == 1) {
+            total = contar_diamantes(texto);
+            printf("%d\n", total);
+        }
         caso = caso + 1;
     }
 
+    // libera o buffer antes de encerrar o programa.
     free(texto);
     texto = NULL;
 
