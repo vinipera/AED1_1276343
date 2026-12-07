@@ -80,25 +80,24 @@ void liberarArvore(No *raiz) {
 int main() {
     int C, N, valor;
 
-    if (scanf("%d", &C) != EOF) {
-        
-        for (int i = 1; i <= C; i++) {
-            scanf("%d", &N);
-            No *raiz = NULL;
+    scanf("%d", &C);
 
-            // insere os N números fornecidos no caso de teste
-            for (int j = 0; j < N; j++) {
-                scanf("%d", &valor);
-                raiz = inserir(raiz, valor);
-            }
+    for (int i = 1; i <= C; i++) {
+        scanf("%d", &N);
+        No *raiz = NULL;
 
-            // impressão da resposta formatada
-            printf("Case %d:\n", i);
-            caminhadaPorNivel(raiz);
-            printf("\n");
-
-            liberarArvore(raiz);
+        // insere os N números fornecidos no caso de teste
+        for (int j = 0; j < N; j++) {
+            scanf("%d", &valor);
+            raiz = inserir(raiz, valor);
         }
+
+        // impressão da resposta formatada
+        printf("Case %d:\n", i);
+        caminhadaPorNivel(raiz);
+        printf("\n");
+
+        liberarArvore(raiz);
     }
 
     return 0;
