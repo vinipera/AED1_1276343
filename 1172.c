@@ -1,3 +1,4 @@
+
 /*--------------------------------------------------------------------------*
 *Disciplina  : Algoritmo e Estrutura de Dados 2026S1
 *Nome        : Vinicius Pereira de Morais
